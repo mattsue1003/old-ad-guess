@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>懷舊廣告猜猜看｜這支廣告在賣什麼？</title>
+<meta name="description" content="20 支台灣懷舊電視廣告：先看一段遮住商品名稱的靜音片段，再看提示、三選一，公布答案時從頭到尾看完整支廣告。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ead6;--card:#fffaf0;--ink:#1f2a44;--ink2:#5a6075;--red:#c8362d;--blue:#2459a6;--gold:#f2b632;--line:#d9cdb2;--wood:#7a4a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1f2a44;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden;
+ background-image:repeating-linear-gradient(0deg,rgba(31,42,68,.035) 0 2px,transparent 2px 6px)}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:76px;padding:0 34px;border-radius:14px;font-size:32px;font-weight:900;background:var(--card);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .08s;white-space:nowrap}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn.pri{background:var(--red);color:#fff;border-color:#6d1a14;box-shadow:0 6px 0 #6d1a14}
+.btn.blue{background:var(--blue);color:#fff;border-color:#122e59;box-shadow:0 6px 0 #122e59}
+.btn.gold{background:var(--gold)}
+.btn.sm{height:60px;font-size:26px;padding:0 22px}
+/* 彩色測試條 */
+.bars{background:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.57%,#00c0c0 0 42.85%,#00c000 0 57.14%,#c000c0 0 71.42%,#c00000 0 85.71%,#0000c0 0)}
+/* ---------- 首頁 ---------- */
+#home .ttl{position:absolute;left:70px;top:58px;width:640px}
+#home .kick{display:inline-block;background:var(--ink);color:var(--paper);font-size:26px;font-weight:700;padding:8px 20px;border-radius:8px;letter-spacing:4px}
+#home h1{font-size:96px;line-height:1.12;font-weight:900;margin-top:20px;letter-spacing:4px}
+#home h1 em{font-style:normal;color:var(--red)}
+#home .sub{font-size:34px;font-weight:700;color:var(--ink2);margin-top:16px;line-height:1.45}
+.how{position:absolute;left:70px;top:500px;width:660px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how div{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:14px 16px;font-size:27px;font-weight:700;line-height:1.25}
+.how b{flex:0 0 52px;height:52px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px}
+.how div:nth-child(2) b{background:var(--red)}.how div:nth-child(3) b{background:var(--gold);color:var(--ink)}.how div:nth-child(4) b{background:var(--ink)}
+.hbtn{position:absolute;left:70px;top:748px;display:flex;gap:18px}
+#grid{position:absolute;left:770px;top:58px;width:770px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tile{height:150px;border-radius:22px;background:#2b3552;border:6px solid #e9dcc0;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink);position:relative;font-size:64px;font-weight:900;font-family:"Noto Serif TC",serif;color:#f3ead6;overflow:hidden}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.18),transparent 65%)}
+.tile small{position:absolute;left:0;right:0;bottom:8px;font-size:20px;font-family:"Noto Sans TC",sans-serif;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.tile.done{background:#5b6478}.tile.done:after{content:"✓";position:absolute;right:8px;top:0;font-size:32px;color:var(--gold)}
+#home .foot{position:absolute;left:770px;top:742px;width:770px;font-size:22px;color:var(--ink2);line-height:1.5;font-weight:500}
+#home .foot a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:underline}
+#home .strip{position:absolute;left:0;right:0;bottom:0;height:16px}
+/* ---------- 題目 ---------- */
+#bar{position:absolute;left:40px;right:40px;top:30px;height:70px;display:flex;align-items:center;gap:20px}
+#no{font-size:44px;font-weight:900}#no span{color:var(--red)}
+#chips{margin-left:auto;display:flex;gap:10px}
+.chip{height:50px;padding:0 20px;border-radius:10px;border:2.5px solid var(--ink);font-size:24px;font-weight:700;display:flex;align-items:center;background:var(--card);opacity:.4}
+.chip.on{opacity:1}.chip.now{background:var(--ink);color:var(--paper);opacity:1}
+/* 電視 */
+#tvset{position:absolute;left:40px;top:116px;width:1050px;height:640px}
+#cab{position:absolute;left:0;top:0;width:1050px;height:600px;border-radius:44px;background:linear-gradient(180deg,#8a5632,#6a3f22);border:4px solid #3c2412;box-shadow:inset 0 0 0 10px rgba(255,255,255,.08),8px 10px 0 rgba(31,42,68,.85)}
+#cab:before,#cab:after{content:"";position:absolute;bottom:-40px;width:22px;height:46px;background:#3c2412;border-radius:0 0 8px 8px}
+#cab:before{left:120px;transform:skewX(12deg)}#cab:after{right:120px;transform:skewX(-12deg)}
+#scr{position:absolute;left:34px;top:34px;width:880px;height:532px;border-radius:34px;background:#0c0f16;border:8px solid #2a1a0d;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
+#vid,#vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pic{position:absolute;pointer-events:none}
+.mk{position:absolute;border-radius:10px;background:rgba(40,46,60,.55);-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6);display:none;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-weight:900;font-size:34px;border:2px dashed rgba(255,255,255,.45)}
+.mk.on{display:flex}
+.nobd .mk{background:repeating-linear-gradient(45deg,#3a4256 0 12px,#4a5369 12px 24px)}
+.mk.mine{border-color:var(--gold)}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:5}
+#cover{background:#0c0f16}#cover .cb{position:absolute;inset:0}
+#cover .cb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(90deg,#0000c0 0 14%,#111 0 28%,#c000c0 0 43%,#111 0 57%,#00c0c0 0 71%,#111 0 86%,#c0c0c0 0)}
+#cover b{position:relative;background:rgba(12,15,22,.88);color:#fff;font-size:46px;font-weight:900;padding:16px 40px;border-radius:14px;letter-spacing:6px}
+#cover span{position:relative;background:rgba(12,15,22,.8);color:var(--gold);font-size:28px;font-weight:700;padding:8px 22px;border-radius:10px}
+#tap{position:absolute;inset:0;z-index:4}
+#band{position:absolute;left:0;right:0;top:0;height:12.5%;z-index:3;background:linear-gradient(180deg,#0c0f16 70%,rgba(12,15,22,0));display:none}#scr.guess #band{display:block}
+#scr.guess #tap{cursor:pointer}
+#scr:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:26px;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.35));box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+#knobs{position:absolute;left:934px;top:40px;width:94px;height:520px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.knob{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1e4c8,#b9a37a);border:4px solid #3c2412;position:relative}
+.knob:after{content:"";position:absolute;left:31px;top:4px;width:6px;height:26px;background:#3c2412;border-radius:3px}
+.knob.k2:after{transform:rotate(60deg);transform-origin:3px 30px}
+.grill{width:70px;flex:1;background:repeating-linear-gradient(0deg,#3c2412 0 5px,transparent 5px 12px);border-radius:8px;opacity:.75}
+#chan{font-size:22px;font-weight:900;color:#f1e4c8;letter-spacing:2px}
+#msg{position:absolute;left:0;right:0;bottom:0;background:rgba(200,54,45,.95);color:#fff;font-size:26px;font-weight:700;padding:10px;text-align:center;display:none;z-index:7}
+#dbar{position:absolute;left:34px;top:576px;width:880px;height:0;display:flex;justify-content:center}
+#scr.draw{outline:5px dashed var(--gold);outline-offset:-5px}
+#scr.draw #tap{cursor:crosshair}
+.mk .x{position:absolute;right:-14px;top:-14px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:24px;display:none;place-items:center;pointer-events:auto;cursor:pointer}
+#scr.draw .mk.mine .x{display:grid}
+#scr.draw .mk.mine{display:flex;pointer-events:auto}
+/* 右側 */
+#side{position:absolute;left:1120px;top:116px;width:440px;height:640px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 7px 0 rgba(31,42,68,.85);padding:16px 22px;display:flex;flex-direction:column;min-height:0}
+.card small{font-size:22px;font-weight:900;color:var(--red);letter-spacing:3px;display:flex;align-items:center;gap:10px}
+.card small:after{content:"";flex:1;border-top:2px dashed var(--line)}
+.card .tx{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;font-size:34px;font-weight:700;line-height:1.38}
+.card.wait{background:repeating-linear-gradient(-45deg,#e8dfca,#e8dfca 16px,#f2ebdb 16px,#f2ebdb 32px);box-shadow:none;border-style:dashed}
+.card.wait .tx{justify-content:center;color:rgba(31,42,68,.3);font-size:64px;font-family:"Noto Serif TC",serif}
+#c1{flex:0 0 auto}#c1 .tx{flex:0 0 auto;font-size:32px;margin:6px 0 4px}
+#c1 .row{display:flex;gap:12px;margin-top:8px}
+#bPlay{flex:1;min-width:0;height:84px;font-size:34px;padding:0 14px}#bDraw{flex:0 0 auto;padding:0 14px}
+#c2{flex:1}#play.s3 #c1 .tx{display:none}#play.s3 #c2{flex:0 0 176px}
+#opts{flex:1.25;display:flex;flex-direction:column;gap:14px;min-height:0}
+#opts.wait{background:repeating-linear-gradient(-45deg,#e8dfca,#e8dfca 16px,#f2ebdb 16px,#f2ebdb 32px);border:3px dashed var(--ink);border-radius:16px;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(31,42,68,.3);font-family:"Noto Serif TC",serif;letter-spacing:6px}
+.opt{flex:1;min-height:0;border-radius:16px;background:var(--card);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);font-size:40px;font-weight:900;display:flex;align-items:center;gap:16px;padding:0 18px;white-space:nowrap;overflow:hidden}
+.opt b{flex:0 0 58px;height:58px;border-radius:12px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:32px}
+.opt span{overflow:hidden;text-overflow:ellipsis}
+.opt.sel{background:var(--gold)}
+.opt.ok{background:var(--blue);color:#fff;border-color:#122e59}.opt.ok b{background:#fff;color:#122e59}
+.opt.no{opacity:.4}
+#foot{position:absolute;left:40px;right:40px;top:784px;height:90px;display:flex;align-items:center;gap:16px}
+#tip{flex:1;font-size:30px;font-weight:700;color:var(--ink2);text-align:center}
+/* 答案 */
+#ansS{display:none;flex-direction:column;gap:12px;height:100%}
+#play.rev #side>*:not(#ansS){display:none}#play.rev #ansS{display:flex}
+#seal{align-self:flex-start;background:var(--red);color:#fff;font-size:28px;font-weight:900;letter-spacing:6px;padding:8px 22px;border-radius:8px;transform:rotate(-3deg)}
+#name{flex:0 0 120px;display:flex;align-items:center;font-size:96px;font-weight:900;line-height:1.1;font-family:"Noto Serif TC",serif;overflow:hidden;white-space:nowrap}
+#ver{font-size:24px;font-weight:700;color:var(--ink2)}
+#res{font-size:28px;font-weight:900;color:var(--red);min-height:34px}
+#fact{flex:1.2}#fact .tx{font-size:30px}
+#talk{flex:1}#talk .tx{font-size:32px}
+#fact,#talk{cursor:zoom-in}
+#stage.big #tvset{left:0;top:0;width:1600px;height:900px;z-index:50}
+#stage.big #cab{width:1600px;height:900px;border-radius:0;border:0;box-shadow:none}
+#stage.big #cab:before,#stage.big #cab:after,#stage.big #knobs{display:none}
+#stage.big #scr{left:0;top:0;width:1600px;height:900px;border-radius:0;border:0}
+#small{position:absolute;right:30px;top:24px;z-index:60;display:none}#stage.big #small{display:block}
+/* 放大 */
+#zoom{position:absolute;inset:0;background:rgba(20,26,44,.88);display:none;z-index:80;cursor:zoom-out;place-items:center}
+#zoom.on{display:grid}
+#zt{width:1400px;height:640px;background:var(--card);border:5px solid var(--ink);border-radius:24px;padding:50px 70px;display:flex;align-items:center;font-size:96px;line-height:1.35;font-weight:700;overflow:hidden}
+#zoom .x{position:absolute;right:40px;top:30px;color:#fff;font-size:30px;font-weight:700}
+/* 出處 */
+#cred{padding:60px 70px;overflow:auto}
+#cred h2{font-size:54px;font-weight:900;margin-bottom:10px}
+#cred p{font-size:24px;line-height:1.6;color:var(--ink2);margin-bottom:14px}
+#cl{columns:2;column-gap:40px;font-size:20px;line-height:1.55}
+#cl div{break-inside:avoid;margin-bottom:6px}#cl a{color:var(--ink)}
+#cred .btn{position:absolute;right:60px;top:50px}
+</style></head><body>
+<div id="stage">
+ <section id="home" class="view on">
+  <div class="ttl"><span class="kick">台灣懷舊電視廣告</span>
+   <h1 class="serif">懷舊廣告<br><em>猜猜看</em></h1>
+   <div class="sub">商品名稱都遮起來了，<br>看一段畫面，猜猜它在賣什麼？</div></div>
+  <div class="how"><div><b>1</b>看一段靜音片段</div><div><b>2</b>文字提示</div><div><b>3</b>三選一比手指</div><div><b>4</b>整支廣告看完</div></div>
+  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始猜廣告</button><button class="btn sm" id="bReset" style="align-self:center">重新洗牌</button></div>
+  <div id="grid"></div>
+  <div class="foot">題目每一輪隨機順序，點任何一台電視可以直接跳到那一題。操作：空白鍵或 → 下一步（第一步先播放片段）、← 上一步、1 2 3 選答案、F 影片放大。看到沒遮好的字，可按「＋ 加遮罩」在畫面上拉一個框蓋住，會記在這台電腦。<br>影片皆為 YouTube 嵌入播放，著作權屬原權利人。<a id="bCred">影片出處</a></div>
+  <div class="strip bars"></div>
+ </section>
+ <section id="play" class="view">
+  <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
+   <div id="chips"><div class="chip">看片段</div><div class="chip">提示</div><div class="chip">三選一</div><div class="chip">答案</div></div></div>
+  <div id="tvset"><div id="cab"></div>
+   <div id="scr" class="guess"><div id="vid"></div><div id="pic"></div><div id="band"></div><div id="tap"></div>
+    <div id="cover"><div class="cb bars"></div><b id="cvB">懷舊廣告時間</b><span id="cvS">按「播放片段」開始</span></div><div id="msg"></div></div>
+   <div id="knobs"><div id="chan">CH</div><div class="knob"></div><div class="knob k2"></div><div class="grill"></div></div>
+  </div>
+  <div id="side">
+   <div class="card" id="c1"><small>第一關 看片段</small><div class="tx" id="c1t">看他們在做什麼？</div>
+    <div class="row"><button class="btn pri" id="bPlay">▶ 播放片段</button><button class="btn sm" id="bDraw" title="在畫面上拉框蓋住沒遮到的字">＋ 加遮罩</button></div></div>
+   <div class="card" id="c2"><small>第二關 提示</small><div class="tx"></div></div>
+   <div id="opts"></div>
+   <div id="ansS"><div id="seal">答案揭曉</div><div id="name"></div><div id="ver"></div><div id="res"></div>
+    <div class="card" id="fact"><small>小故事</small><div class="tx"></div></div><div class="card" id="talk"><small>聊一聊</small><div class="tx"></div></div></div>
+  </div>
+  <div id="foot"><button class="btn sm" id="bPrev">◀ 上一步</button><div id="tip"></div>
+   <button class="btn sm gold" id="bRe" style="display:none">↻ 從頭再看</button><button class="btn sm" id="bBig" style="display:none">⤢ 影片放大</button>
+   <button class="btn pri" id="bNext"></button></div>
+  <button class="btn sm" id="small">✕ 縮小影片</button>
+ </section>
+ <section id="cred" class="view"><button class="btn sm" id="bCb">◀ 回首頁</button><h2 class="serif">影片出處</h2>
+  <p>以下廣告皆為 YouTube 嵌入播放，著作權屬原廣告主與上傳者；本頁只用於長輩懷舊活動，不下載、不轉存。猜題時的遮罩是網頁蓋在影片上的一層框，不會改動影片本身。</p><div id="cl"></div></section>
+ <div id="zoom"><span class="x">點一下關閉</span><div id="zt"></div></div>
+</div>
+<script>
+const DATA={"ads": [{"yt": "P8gDt2pCT2Y", "ar": 1.3435, "st": 0, "en": 12, "m": [[0, 12, 82, 4, 17, 17], [6.5, 9, 40, 5, 52, 95]], "name": "撒隆巴斯", "co": "久光製藥", "era": "1990 年代電視廣告", "cat": "腰、肘、肢、腱，身體哪裡痠痛就貼哪裡", "o": ["面速力達母", "撒隆巴斯", "肌樂"], "a": 1, "fact": "這支用「月」字旁的國字一個個變出來，都是身體會痠痛的部位。撒隆巴斯是日本來的貼布，在台灣賣了很多年，早年的廣告歌還是台灣很早的廣告歌之一。", "talk": "身體哪裡最常痠痛？以前都怎麼處理？貼布、推拿還是熱敷？", "ttl": "【台灣懷舊電視廣告 Taiwan CF 5000】1101 撒隆巴斯 貼布 貼圖篇", "ch": "台灣懷舊廣告"}, {"yt": "iqVocYZqChI", "ar": 1.3333, "st": 0, "en": 24, "m": [[0, 24, 10, 82, 80, 13], [14.5, 17.5, 45, 3, 52, 72]], "name": "維力手打麵", "co": "維力食品", "era": "2006 年電視廣告", "cat": "山上的廣播在找一個小妹妹，因為家裡煮好的東西快要涼了", "o": ["來一客", "維力手打麵", "統一麵"], "a": 1, "fact": "這就是有名的「張君雅小妹妹」廣告，2006 年播出後爆紅，大家都在學廣播那一句。後來廠商乾脆推出「張君雅小妹妹」系列點心麵，名字一直用到現在。", "talk": "小時候在外面玩到很晚，家裡大人都怎麼叫你回家吃飯？", "ttl": "[廣告]維力手打麵-張君雅小妹妹", "ch": "顏椰子"}, {"yt": "qCr1RGec3Nw", "ar": 1.3435, "st": 4.5, "en": 16.5, "m": [[13.5, 15, 40, 76, 30, 16], [15.5, 16.5, 68, 60, 32, 34]], "name": "統一肉燥麵", "co": "統一企業", "era": "電視廣告", "cat": "熟悉的味道，一碗熱熱的，半夜肚子餓也能煮", "o": ["維力炸醬麵", "味味A排骨雞麵", "統一肉燥麵"], "a": 2, "fact": "統一肉燥麵是台灣最長銷的泡麵之一，很多人家裡都會囤一箱。加一顆蛋、一把青菜，就是很多人記憶中的宵夜。", "talk": "你吃泡麵都怎麼煮？會加什麼料？第一次吃泡麵是什麼時候？", "ttl": "4245 統一企業 統一肉燥麵 熟悉的味道", "ch": "fishpu"}, {"yt": "m-qIEphjfVY", "ar": 1.3435, "st": 0, "en": 13.5, "m": [[1.5, 4.5, 20, 82, 62, 13], [3, 4.5, 0, 10, 100, 75]], "name": "乖乖", "co": "乖乖公司", "era": "2002 年電視廣告", "cat": "過年回娘家手上提的一大桶，小朋友最愛吃的零嘴", "o": ["旺旺仙貝", "乖乖", "可樂果"], "a": 1, "fact": "2002 年的「認親篇」：過年回娘家，小男孩認不出親戚，一桶乖乖拉近距離。乖乖從 1960 年代賣到現在，很多機房電腦旁會擺一包綠色乖乖，希望機器「乖乖」不當機。", "talk": "小時候過年回外婆家，都提什麼伴手禮？有沒有認不出來的親戚？", "ttl": "【台灣懷舊電視廣告 Taiwan CF 5000】1364 乖乖 乖乖桶 2002返鄉 半路認親", "ch": "台灣懷舊廣告"}, {"yt": "wLlbe9S8DvY", "ar": 1.3435, "st": 0, "en": 20, "m": [[0, 20, 4, 54, 95, 29]], "name": "小美冰淇淋", "co": "小美食品", "era": "1982 年電視廣告", "cat": "夏天最消暑，冷凍庫裡拿出來，一口一口挖著吃", "o": ["義美紅豆牛奶冰", "小美冰淇淋", "杜老爺甜筒"], "a": 1, "fact": "這支是民國 71 年（1982 年）的廣告。小美冰淇淋從 1940 年代開始在台灣做冰品，小小一杯、用木片挖著吃，是很多人童年夏天的味道。", "talk": "小時候吃冰都去哪裡買？一枝冰多少錢？最喜歡什麼口味？", "ttl": "0978 小美食品 鑽石冰 民國71年廣告", "ch": "fishpu"}, {"yt": "xK-ysi7II3o", "ar": 1.3333, "st": 1, "en": 9.5, "m": [[1, 9.5, 18, 68, 66, 30], [3.5, 4.8, 75, 20, 25, 50], [6.5, 7.8, 40, 15, 33, 40], [4.4, 6.8, 0, 0, 68, 66]], "name": "曼秀雷敦", "co": "曼秀雷敦", "era": "電視廣告", "cat": "小小一罐，綠色的，嘴唇乾、蚊子咬、鼻子不通都擦一點", "o": ["面速力達母", "綠油精", "曼秀雷敦"], "a": 2, "fact": "曼秀雷敦的罐子上有一位戴護士帽的「小護士」，很多人直接叫它「小護士」。一罐從小用到大，擦嘴唇、擦蚊子咬都可以。", "talk": "家裡有沒有一罐什麼都能擦的萬用藥膏？你最常拿來擦哪裡？", "ttl": "曼秀雷敦 小護士篇", "ch": "Mentholatumtw"}, {"yt": "xQy-RhFdpjk", "ar": 1.3435, "st": 0, "en": 16.5, "m": [[0, 1.5, 18, 52, 16, 25], [2.5, 5, 15, 35, 35, 65], [6.5, 8.8, 15, 45, 50, 55], [8.5, 11, 13, 65, 26, 35]], "name": "津津蘆筍汁", "co": "津津", "era": "電視廣告", "cat": "罐裝的飲料，用一種蔬菜做的，味道甜甜的", "o": ["津津蘆筍汁", "黑松汽水", "愛之味麥仔茶"], "a": 0, "fact": "津津蘆筍汁是台灣的老牌罐裝飲料，以前辦桌、拜拜常常看得到。台灣 1960、70 年代種很多蘆筍外銷，蘆筍汁也跟著流行起來。", "talk": "你喝過蘆筍汁嗎？以前辦桌桌上都擺什麼飲料？", "ttl": "2488 津津股份 津津蘆筍汁 意外篇", "ch": "fishpu"}, {"yt": "b6Osg8YMuME", "ar": 1.3333, "st": 10, "en": 30, "m": [], "name": "伯朗咖啡", "co": "金車", "era": "1992 年電視廣告", "cat": "畫面都是台灣的風景，最後才出現一罐喝的，那時候很新潮", "o": ["雀巢咖啡", "麥斯威爾咖啡", "伯朗咖啡"], "a": 2, "fact": "伯朗咖啡是台灣第一批罐裝咖啡，1980、90 年代的廣告常拍台灣鄉下的風景和音樂，「故鄉篇」就是火車穿過稻田、山谷的畫面。", "talk": "你第一次喝咖啡是什麼時候？那時候覺得好喝嗎？", "ttl": "懷舊廣告-伯朗咖啡故鄉篇(1992)", "ch": "hyuk123"}, {"yt": "ZlLiWVu79_4", "ar": 1.4583, "st": 0, "en": 22.5, "m": [[14, 16.5, 2, 35, 36, 65], [18.5, 21.5, 38, 30, 28, 63], [4.0, 5.0, 0, 0, 60, 58], [4.8, 6.6, 33, 12, 50, 80]], "name": "可口奶滋", "co": "可口", "era": "1990 年代電視廣告", "cat": "公車上學生拿出來分著吃的零嘴，四四方方，奶香味", "o": ["乖乖", "孔雀餅乾", "可口奶滋"], "a": 2, "fact": "這支「公車篇」拍擠公車上學的高中生。可口奶滋是方方的奶味餅乾，很多人小時候的書包裡都有一包。", "talk": "以前上學是走路、騎腳踏車，還是坐公車？路上有什麼難忘的事？", "ttl": "2021 可口企業 可口奶滋 公車篇", "ch": "fishpu"}, {"yt": "YqME54s6Pko", "ar": 1.3435, "st": 0, "en": 20.5, "m": [], "name": "白蘭洗衣粉", "co": "白蘭", "era": "2000 年代電視廣告", "cat": "小朋友把白衣服弄得髒兮兮，媽媽一點都不擔心", "o": ["一匙靈", "橘子工坊", "白蘭洗衣粉"], "a": 2, "fact": "這支是「小畢卡索篇」：小男孩畫畫，顏料灑得白衣服到處都是，媽媽卻笑笑的，因為洗得乾淨。白蘭是台灣家家戶戶熟悉的洗衣粉品牌。", "talk": "以前洗衣服是用手搓、用洗衣板，還是洗衣機？最難洗的是什麼髒污？", "ttl": "【台灣懷舊電視廣告 Taiwan CF 5000】1268 白蘭 強效洗衣粉 小畢卡索", "ch": "台灣懷舊廣告"}, {"yt": "rzjoufcCNYc", "ar": 1.3333, "st": 0, "en": 14.5, "m": [[0, 14.5, 4, 4, 37, 19], [0.5, 3, 25, 20, 30, 35], [2.5, 6, 0, 28, 30, 58], [5.5, 9, 0, 45, 33, 40], [5.5, 9, 12, 72, 66, 22], [11.5, 14.5, 2, 20, 30, 45]], "name": "國農鮮乳", "co": "國農乳業", "era": "1991 年電視廣告", "cat": "早餐喝的，白白的，又新鮮又營養", "o": ["林鳳營鮮乳", "光泉鮮乳", "國農鮮乳"], "a": 2, "fact": "這支是 1991 年的廣告，由演員張晨光演出。早年喝牛奶算是補身體的好東西，很多家庭會訂玻璃瓶裝的鮮奶，每天早上送到門口。", "talk": "以前家裡有沒有訂鮮奶或羊奶，每天早上送來？你喜歡喝牛奶嗎？", "ttl": "國農鮮乳 既新鮮又營養 199103 (張晨光) (廣告)", "ch": "廣告宣傳 - 回不去的時光"}, {"yt": "dr8T0V2G5Qk", "ar": 1.2222, "st": 4, "en": 24, "m": [], "name": "黑松沙士", "co": "黑松公司", "era": "1988 年電視廣告", "cat": "大熱天工作，休息時喝一口冰涼的，氣泡很多", "o": ["黑松沙士", "舒跑", "彈珠汽水"], "a": 0, "fact": "這支是 1988 年的「現代英雄篇」，由歌手張雨生演出加油站工讀生。黑松是台灣的老牌汽水公司，沙士的味道很特別，有人說像撒隆巴斯，有人一喝就愛上。", "talk": "你喝過沙士嗎？喜歡還是不喜歡？以前汽水是買玻璃瓶裝的嗎？", "ttl": "黑松沙士廣告-現代英雄 張雨生 1988 Taiwan soda commercial", "ch": "t5e2"}, {"yt": "XmmDYWUG6-Y", "ar": 1.3333, "st": 1, "en": 8.5, "m": [[5.5, 8.5, 15, 62, 55, 38]], "name": "孔雀餅乾", "co": "孔雀", "era": "1988 年電視廣告", "cat": "小朋友放學回家，媽媽準備的點心，配牛奶一起吃", "o": ["義美小泡芙", "可口奶滋", "孔雀餅乾"], "a": 2, "fact": "這支是 1988 年的廣告，只有短短 10 秒。孔雀香酥脆、捲心餅都是很多人小時候的點心，包裝上的孔雀很好認。", "talk": "小時候放學回家都吃什麼點心？誰幫你準備的？", "ttl": "孔雀餅乾 營養好吃 198811 (廣告)", "ch": "廣告宣傳 - 回不去的時光"}, {"yt": "8jZSa1cXaew", "ar": 1.3333, "st": 5, "en": 19.5, "m": [[4.5, 19.5, 0, 65, 34, 35]], "name": "喜年來蛋捲", "co": "喜年來", "era": "1990 年代電視廣告", "cat": "一根一根捲起來的餅乾，一咬就碎，過年送禮常見的鐵盒", "o": ["義美蛋捲", "孔雀捲心餅", "喜年來蛋捲"], "a": 2, "fact": "這支「念真篇」由吳念真演出，在辦公室邊開會邊偷吃，小心不讓碎屑掉下來。喜年來蛋捲常裝在大鐵盒裡送禮，吃完的鐵盒很多人拿來裝針線、裝雜物。", "talk": "家裡有沒有吃完餅乾留下來的鐵盒？後來拿來裝什麼？", "ttl": "喜年來蛋捲_念真篇", "ch": "BMFTAIWAN藍月電影"}, {"yt": "WGxY6zQJQSY", "ar": 1.3333, "st": 0, "en": 17.5, "m": [], "name": "綠油精", "co": "新萬仁化學製藥", "era": "1983 年電視廣告", "cat": "家裡常備的一小瓶，蚊子咬、頭痛、暈車都拿出來擦一擦", "o": ["綠油精", "萬金油", "白花油"], "a": 0, "fact": "這支是 1983 年的「企鵝篇」，畫面只有企鵝，字幕寫著蚊蟲咬傷、肚痛頭痛、暈車暈船。綠油精的廣告歌從 1960 年代唱到現在，很多人一聽前奏就會跟著哼。", "talk": "以前家裡常備哪些藥油？坐車會暈的時候，大人都叫你怎麼做？", "ttl": "1983年「綠油精」電視廣告（企鵝篇）", "ch": "張哲生"}, {"yt": "k1uub-Pc9Us", "ar": 1.3333, "st": 0, "en": 15.75, "m": [[3, 4.75, 10, 0, 90, 100], [7, 10.75, 0, 0, 100, 100], [13.5, 15.75, 0, 40, 38, 60]], "name": "保力達B", "co": "保力達", "era": "1990 年電視廣告", "cat": "深色的一小瓶，倒一杯來喝，給做工的人補體力", "o": ["維士比", "愛之味麥仔茶", "保力達B"], "a": 2, "fact": "這支是 1990 年的廣告，由演員柯俊雄演出。保力達B 是台灣很多勞動朋友熟悉的提神飲料，常常和米酒、汽水一起調著喝。", "talk": "以前做田、做工的時候，休息時間會喝什麼？", "ttl": "健康活力 保力達B 199003 (柯俊雄) (廣告)", "ch": "廣告宣傳 - 回不去的時光"}, {"yt": "njIII-sieQY", "ar": 1.7792, "st": 3, "en": 22.5, "m": [[3, 22.5, 4, 2, 18, 18]], "name": "蠻牛", "co": "保力達", "era": "2010 年代電視廣告", "cat": "水餃店老闆忙到記錯客人點的顆數，這時候需要喝一瓶", "o": ["蠻牛", "維士比", "保力達B"], "a": 0, "fact": "蠻牛的廣告最有名的一句就是「你累了嗎？」，每支都用短短的小故事拍辛苦工作的人，很多人一看就會接下一句。", "talk": "你覺得最累的時候是什麼時候？累的時候都怎麼休息、怎麼提神？", "ttl": "蠻牛 - 水餃篇 30秒", "ch": "paolyta保力達"}, {"yt": "ELCONIc6HEA", "ar": 1.3333, "st": 16, "en": 26.5, "m": [[15.5, 27, 3, 68, 95, 31], [21.5, 23.5, 38, 42, 35, 25]], "name": "大同公司", "co": "大同", "era": "1991 年電視廣告", "cat": "從家裡的電鍋、電扇，到發電廠的大工程，都是這家台灣公司做的", "o": ["聲寶", "大同", "國際牌"], "a": 1, "fact": "大同是台灣的老牌電器公司，「大同大同國貨好」的廣告歌、胖胖的大同寶寶，都是很多人的共同回憶。大同電鍋到現在還是很多家庭廚房裡的必備。", "talk": "家裡第一台電鍋、電視、電冰箱是什麼時候買的？還在用嗎？", "ttl": "大同大同服務好 大同產品真可靠 199106 (廣告)", "ch": "廣告宣傳 - 回不去的時光"}, {"yt": "NRcL19yu8tY", "ar": 1.3435, "st": 0, "en": 15.5, "m": [[11.5, 13.5, 40, 15, 42, 42], [13.5, 15.5, 65, 30, 32, 60]], "name": "維士比", "co": "三洋藥品", "era": "1990 年代電視廣告", "cat": "做完粗重的工作，倒一杯分給大家喝，提神打氣", "o": ["保力達B", "蠻牛", "維士比"], "a": 2, "fact": "這支由香港明星周潤發代言，在工地和工人握手打氣，最後一句台語「福氣啦！」紅遍全台，到現在還有人拿來互相打招呼。", "talk": "你做過最辛苦的工作是什麼？做完工大家都喝什麼、吃什麼？", "ttl": "【台灣懷舊電視廣告 Taiwan CF 5000】0920 周潤發 最經典 三洋維士比 福氣啦打拚篇", "ch": "台灣懷舊廣告"}, {"yt": "xFjDNjbnkkI", "ar": 1.3435, "st": 0, "en": 17.5, "m": [[0, 12.8, 40, 58, 15, 40], [12.3, 15, 24, 30, 18, 38]], "name": "金蘭醬油", "co": "金蘭食品", "era": "1990 年代電視廣告", "cat": "媽媽在廚房邊跳舞邊燉肉，做紅燒肉一定要加的東西", "o": ["味全醬油", "金蘭醬油", "萬家香醬油"], "a": 1, "fact": "這支拍媽媽在廚房邊跳舞邊燉肉，最後端出一盤紅燒肉。醬油是台灣廚房最重要的調味料，滷肉、紅燒、沾水餃都少不了。", "talk": "你家的紅燒肉、滷肉是誰煮的？有什麼祕訣？最常用什麼醬油？", "ttl": "【台灣懷舊電視廣告 Taiwan CF 5000】1396 金蘭醬油 我要為你做做飯", "ch": "台灣懷舊廣告"}]};const S=DATA.ads,K="oldad.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$("#stage");let SC=1;
+function fit(){SC=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${SC}) translate(-50%,-50%)`;place()}
+addEventListener("resize",fit);
+if(!(CSS.supports&&(CSS.supports("backdrop-filter","blur(2px)")||CSS.supports("-webkit-backdrop-filter","blur(2px)"))))document.body.classList.add("nobd");
+let done=new Set(JSON.parse(localStorage.getItem(K+"done")||"[]")),cur=0,step=1,pick=-1,played=0;
+function shuf(){const a=S.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let ORD=JSON.parse(localStorage.getItem(K+"ord")||"null");if(!ORD||ORD.length!==S.length){ORD=shuf()}
+const pos=i=>ORD.indexOf(i);
+function save(){localStorage.setItem(K+"done",JSON.stringify([...done]));localStorage.setItem(K+"ord",JSON.stringify(ORD))}
+save();
+function show(v){$$(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
+function fitText(el,max,min){let f=max;el.style.fontSize=f+"px";while(f>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+"px"}}
+// ---- 首頁 ----
+function home(){kill();stage.classList.remove("big");drawOff();show("home");const g=$("#grid");g.innerHTML="";
+ ORD.forEach((i,p)=>{const a=S[i],b=document.createElement("button");b.className="tile"+(done.has(i)?" done":"");b.innerHTML=(p+1)+(done.has(i)?`<small>${a.name}</small>`:"");b.onclick=()=>open(i);g.appendChild(b)});
+ $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(pos(nextUndone())+1)+" 題":"▶ 開始猜廣告"}
+function nextUndone(){for(const i of ORD)if(!done.has(i))return i;return ORD[0]}
+function reshuffle(){done.clear();ORD=shuf();save();home()}
+$("#bGo").onclick=()=>{if(done.size>=S.length)reshuffle();open(nextUndone())};
+$("#bReset").onclick=reshuffle;
+$("#bHome").onclick=home;$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=S.map(a=>`<div>${a.name}｜<a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">${a.ttl}</a>｜上傳：${a.ch}</div>`).join("")};$("#bCb").onclick=home;
+// ---- 題目 ----
+function open(i){cur=i;step=1;pick=-1;played=0;kill();drawOff();show("play");render();prep()}
+function render(){const a=S[cur],rev=step===4;$("#play").classList.toggle("rev",rev);$("#play").classList.toggle("s3",step===3);
+ $("#no").innerHTML=`第 <span>${pos(cur)+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題</small>`;
+ $("#chan").textContent="CH "+String(pos(cur)+1).padStart(2,"0");
+ $$(".chip").forEach((c,i)=>{c.classList.toggle("on",i+1<step);c.classList.toggle("now",i+1===step)});
+ $("#scr").classList.toggle("guess",!rev);
+ {const c=$("#c2"),on=step>=2,t=c.querySelector(".tx");c.classList.toggle("wait",!on);t.textContent=on?a.cat:"？";if(on)fitText(t,40,24);else t.style.fontSize=""}
+ $("#c1t").textContent=played?"再看一次也可以，注意手上拿的東西":"看他們在做什麼？猜猜賣的是什麼";
+ const o=$("#opts");
+ if(step>=3){o.className="";o.innerHTML=a.o.map((x,i)=>`<button class="opt${pick===i?" sel":""}${rev?(i===a.a?" ok":" no"):""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");
+  $$(".opt").forEach(b=>{b.onclick=()=>{if(step===3){pick=+b.dataset.i;render()}};const s=b.querySelector("span");let f=40;b.style.fontSize=f+"px";while(f>22&&s.scrollWidth>s.clientWidth){f-=2;b.style.fontSize=f+"px"}})}
+ else{o.className="wait";o.innerHTML="三選一"}
+ $("#tip").textContent=rev?"":["","先按「播放片段」，看看畫面裡的人在做什麼","是吃的？用的？還是喝的？","比手指投票，再公布答案"][step];
+ $("#bPrev").style.visibility=step>1?"visible":"hidden";
+ $("#bNext").textContent=rev?(pos(cur)===S.length-1?"回目錄 ▶":"下一題 ▶"):["","看提示 ▶","給三個選項 ▶","公布答案 ▶"][step];
+ $("#bRe").style.display=$("#bBig").style.display=rev?"":"none";
+ if(rev){$("#name").textContent=a.name;fitText($("#name"),96,40);$("#ver").textContent=a.era+(a.co?"｜"+a.co:"");
+  $("#res").textContent=pick<0?"":pick===a.a?"答對了！就是第 "+(a.a+1)+" 個":"答案是第 "+(a.a+1)+" 個";
+  $("#fact .tx").textContent=a.fact;fitText($("#fact .tx"),30,18);$("#talk .tx").textContent=a.talk;fitText($("#talk .tx"),32,18)}
+ cover(rev?null:(played?["片段播完了","再看一次，或按下一步"]:["懷舊廣告時間","按「播放片段」開始"]));masks(-1)}
+function go(d){if(!$("#play").classList.contains("on"))return;drawOff();
+ if(d>0){if(step<3){step++;render()}else if(step===3){step=4;done.add(cur);save();render();playFull()}else next()}
+ else{if(step===4){stopV();stage.classList.remove("big");step=3;render()}else if(step>1){step--;render()}}}
+function next(){const p=pos(cur);if(p>=S.length-1)home();else open(ORD[p+1])}
+$("#bNext").onclick=()=>go(1);$("#bPrev").onclick=()=>go(-1);
+// ---- 畫面遮罩 ----
+let mine=JSON.parse(localStorage.getItem(K+"mine")||"{}");
+function place(){const a=S[cur];if(!a)return;const sc=$("#scr"),W=sc.clientWidth,H=sc.clientHeight,ar=a.ar;let w=W,h=W/ar;if(h>H){h=H;w=H*ar}
+ const p=$("#pic");p.style.left=(W-w)/2+"px";p.style.top=(H-h)/2+"px";p.style.width=w+"px";p.style.height=h+"px"}
+function buildMasks(){const a=S[cur],p=$("#pic");p.innerHTML="";
+ const box=(m,cls,k)=>{const d=document.createElement("div");d.className="mk"+cls;d.dataset.t0=m[0];d.dataset.t1=m[1];
+  Object.assign(d.style,{left:m[2]+"%",top:m[3]+"%",width:m[4]+"%",height:m[5]+"%"});d.textContent="？";
+  if(k!=null){const x=document.createElement("span");x.className="x";x.textContent="✕";x.onclick=e=>{e.stopPropagation();mine[a.yt].splice(k,1);saveMine();buildMasks();masks(-2)};d.appendChild(x)}p.appendChild(d)};
+ a.m.forEach(m=>box(m,"",null));(mine[a.yt]||[]).forEach((m,k)=>box([0,999,...m]," mine",k));place()}
+function saveMine(){localStorage.setItem(K+"mine",JSON.stringify(mine))}
+function masks(t){$$("#pic .mk").forEach(d=>{const on=t>=0&&t>=+d.dataset.t0&&t<=+d.dataset.t1;d.classList.toggle("on",on||t===-2)})}
+// 加遮罩
+let drawing=0,dr=null;
+function drawOn(){drawing=1;$("#scr").classList.add("draw");$("#bDraw").textContent="✓ 畫好了";masks(-2)}
+function drawOff(){if(!drawing)return;drawing=0;$("#scr").classList.remove("draw");$("#bDraw").textContent="＋ 加遮罩";masks(-1)}
+$("#bDraw").onclick=()=>{if(step>=4)return;drawing?drawOff():drawOn()};
+function rel(e){const r=$("#pic").getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]}
+$("#tap").addEventListener("pointerdown",e=>{if(!drawing){if(step<4)clip();return}const[x,y]=rel(e);const d=document.createElement("div");d.className="mk mine on";$("#pic").appendChild(d);dr={x,y,d};$("#tap").setPointerCapture(e.pointerId)});
+$("#tap").addEventListener("pointermove",e=>{if(!dr)return;const[x,y]=rel(e);const l=Math.min(x,dr.x),t=Math.min(y,dr.y);Object.assign(dr.d.style,{left:l+"%",top:t+"%",width:Math.abs(x-dr.x)+"%",height:Math.abs(y-dr.y)+"%"})});
+$("#tap").addEventListener("pointerup",e=>{if(!dr)return;const[x,y]=rel(e);const r=[Math.min(x,dr.x),Math.min(y,dr.y),Math.abs(x-dr.x),Math.abs(y-dr.y)].map(v=>Math.round(v*10)/10);dr=null;
+ if(r[2]>2&&r[3]>2){const a=S[cur];(mine[a.yt]=mine[a.yt]||[]).push(r);saveMine()}buildMasks();masks(-2)});
+// ---- 影片 ----
+let ytReady=null,yp=null,ypOK=0,pend=null,tm=0,wd=0,mode="";
+function api(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
+setTimeout(()=>api().catch(()=>{}),300);
+function kill(){clearInterval(tm);clearTimeout(wd);pend=null;if(yp){try{yp.destroy()}catch(e){}}yp=null;ypOK=0;mode="";$("#vid").innerHTML="";$("#msg").style.display="none"}
+function stopV(){clearInterval(tm);try{yp&&yp.pauseVideo()}catch(e){}}
+function note(t){$("#msg").style.display="block";$("#msg").textContent=t}
+function cover(t){const c=$("#cover");if(!t){c.style.display="none";return}c.style.display="flex";$("#cvB").textContent=t[0];$("#cvS").textContent=t[1]}
+function prep(){const a=S[cur];buildMasks();api().then(()=>{if(yp||S[cur]!==a)return;$("#vid").innerHTML="<div></div>";
+ yp=new YT.Player($("#vid").firstChild,{videoId:a.yt,width:"100%",height:"100%",playerVars:{start:a.st,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3,mute:1},events:{
+  onReady:()=>{ypOK=1;try{yp.mute()}catch(e){}if(pend){const g=pend;pend=null;g()}},
+  onStateChange:e=>{if(mode==="clip"&&e.data===1)cover(null)},
+  onError:()=>note("這支影片放不出來，請按「下一題」")}})}).catch(()=>note("連不上 YouTube，請檢查網路"))}
+function clip(){const a=S[cur];if(step>=4)return;
+ if(mode==="clip"){stopV();mode="";render();return}
+ const run=()=>{mode="clip";played=1;try{yp.mute()}catch(e){}yp.seekTo(a.st,true);yp.playVideo();$("#bPlay").textContent="■ 停止";cover(["播放中","（靜音）仔細看"]);
+  clearInterval(tm);clearTimeout(wd);const k=Date.now();
+  wd=setTimeout(()=>{if(!yp||mode!=="clip")return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("沒有開始播放？請再按一次「播放片段」")},4000);
+  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime)return;const t=yp.getCurrentTime();masks(t);
+   if(Date.now()-k>1200&&t>=a.en){stopV();mode="";$("#bPlay").textContent="↻ 再看一次";render()}},80)};
+ if(yp&&ypOK)run();else{pend=run;prep()}}
+function playFull(){const a=S[cur];masks(-1);
+ const run=()=>{mode="full";cover(null);$("#msg").style.display="none";try{yp.unMute();yp.setVolume(100)}catch(e){}yp.seekTo(0,true);yp.playVideo();clearInterval(tm);
+  wd=setTimeout(()=>{if(!yp||mode!=="full")return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("▶ 沒有自動播放？請按「從頭再看」")},4000)};
+ if(yp&&ypOK)run();else{pend=run;prep()}}
+$("#bPlay").onclick=()=>{drawOff();clip()};
+$("#bRe").onclick=()=>{if(step===4)playFull()};
+$("#bBig").onclick=()=>{stage.classList.add("big");setTimeout(place,50)};$("#small").onclick=()=>{stage.classList.remove("big");setTimeout(place,50)};
+// ---- 放大 ----
+function zoomTxt(t){const z=$("#zt");z.textContent=t;$("#zoom").classList.add("on");fitText(z,110,40)}
+$("#zoom").onclick=()=>$("#zoom").classList.remove("on");
+$("#c2").onclick=()=>step>=2&&zoomTxt(S[cur].cat);$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);
+addEventListener("keydown",e=>{if($("#zoom").classList.contains("on")){$("#zoom").classList.remove("on");e.preventDefault();return}
+ if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();$("#bGo").click()}return}
+ if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();if(step===1&&!played&&e.key!=="ArrowRight")clip();else go(1)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+ else if(e.key==="Escape"){if(drawing)drawOff();else if(stage.classList.contains("big")){stage.classList.remove("big");place()}else home()}
+ else if(step===3&&"123".includes(e.key)){pick=+e.key-1;render()}
+ else if(step<4&&(e.key==="p"||e.key==="P"))clip()
+ else if(step===4&&(e.key==="r"||e.key==="R"))playFull()
+ else if(step===4&&(e.key==="f"||e.key==="F")){stage.classList.toggle("big");setTimeout(place,50)}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($("#play").classList.contains("on"))render()});
+fit();home();
+</script></body></html>
