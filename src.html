@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>懷舊廣告猜猜看｜這支廣告在賣什麼？</title>
-<meta name="description" content="20 支台灣懷舊電視廣告：先看一段遮住商品名稱的靜音片段，再看提示、三選一，公布答案時從頭到尾看完整支廣告。">
+<meta name="description" content="20 支台灣懷舊電視廣告：先看一段遮住商品名稱的片段（說到名字會消音），再看提示、三選一，公布答案時從頭到尾看完整支廣告。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #cover b{position:relative;background:rgba(12,15,22,.88);color:#fff;font-size:46px;font-weight:900;padding:16px 40px;border-radius:14px;letter-spacing:6px}
 #cover span{position:relative;background:rgba(12,15,22,.8);color:var(--gold);font-size:28px;font-weight:700;padding:8px 22px;border-radius:10px}
 #tap{position:absolute;inset:0;z-index:4}
+#qb{position:absolute;right:18px;bottom:18px;z-index:7;background:rgba(200,54,45,.95);color:#fff;font-size:26px;font-weight:900;padding:8px 18px;border-radius:10px;display:none}#qb.on{display:block}
 #band{position:absolute;left:0;right:0;top:0;height:12.5%;z-index:3;background:linear-gradient(180deg,#0c0f16 70%,rgba(12,15,22,0));display:none}#scr.guess #band{display:block}
 #scr.guess #tap{cursor:pointer}
 #scr:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:26px;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.35));box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
@@ -135,8 +136,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  <section id="home" class="view on">
   <div class="ttl"><span class="kick">台灣懷舊電視廣告</span>
    <h1 class="serif">懷舊廣告<br><em>猜猜看</em></h1>
-   <div class="sub">商品名稱都遮起來了，<br>看一段畫面，猜猜它在賣什麼？</div></div>
-  <div class="how"><div><b>1</b>看一段靜音片段</div><div><b>2</b>文字提示</div><div><b>3</b>三選一比手指</div><div><b>4</b>整支廣告看完</div></div>
+   <div class="sub">商品名稱都遮起來了，<br>看一段、聽一段，猜猜它在賣什麼？</div></div>
+  <div class="how"><div><b>1</b>看片段、聽聲音</div><div><b>2</b>文字提示</div><div><b>3</b>三選一比手指</div><div><b>4</b>整支廣告看完</div></div>
   <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始猜廣告</button><button class="btn sm" id="bReset" style="align-self:center">重新洗牌</button></div>
   <div id="grid"></div>
   <div class="foot">題目每一輪隨機順序，點任何一台電視可以直接跳到那一題。操作：空白鍵或 → 下一步（第一步先播放片段）、← 上一步、1 2 3 選答案、F 影片放大。看到沒遮好的字，可按「＋ 加遮罩」在畫面上拉一個框蓋住，會記在這台電腦。<br>影片皆為 YouTube 嵌入播放，著作權屬原權利人。<a id="bCred">影片出處</a></div>
@@ -147,7 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    <div id="chips"><div class="chip">看片段</div><div class="chip">提示</div><div class="chip">三選一</div><div class="chip">答案</div></div></div>
   <div id="tvset"><div id="cab"></div>
    <div id="scr" class="guess"><div id="vid"></div><div id="pic"></div><div id="band"></div><div id="tap"></div>
-    <div id="cover"><div class="cb bars"></div><b id="cvB">懷舊廣告時間</b><span id="cvS">按「播放片段」開始</span></div><div id="msg"></div></div>
+    <div id="cover"><div class="cb bars"></div><b id="cvB">懷舊廣告時間</b><span id="cvS">按「播放片段」開始</span></div><div id="msg"></div><div id="qb">🔇 說到名字，先消音</div></div>
    <div id="knobs"><div id="chan">CH</div><div class="knob"></div><div class="knob k2"></div><div class="grill"></div></div>
   </div>
   <div id="side">
@@ -199,12 +200,12 @@ function render(){const a=S[cur],rev=step===4;$("#play").classList.toggle("rev",
  $$(".chip").forEach((c,i)=>{c.classList.toggle("on",i+1<step);c.classList.toggle("now",i+1===step)});
  $("#scr").classList.toggle("guess",!rev);
  {const c=$("#c2"),on=step>=2,t=c.querySelector(".tx");c.classList.toggle("wait",!on);t.textContent=on?a.cat:"？";if(on)fitText(t,40,24);else t.style.fontSize=""}
- $("#c1t").textContent=played?"再看一次也可以，注意手上拿的東西":"看他們在做什麼？猜猜賣的是什麼";
+ $("#c1t").textContent=played?"再看一次也可以，注意手上拿的、嘴裡唱的":"看一看、聽一聽，猜猜賣的是什麼";
  const o=$("#opts");
  if(step>=3){o.className="";o.innerHTML=a.o.map((x,i)=>`<button class="opt${pick===i?" sel":""}${rev?(i===a.a?" ok":" no"):""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");
   $$(".opt").forEach(b=>{b.onclick=()=>{if(step===3){pick=+b.dataset.i;render()}};const s=b.querySelector("span");let f=40;b.style.fontSize=f+"px";while(f>22&&s.scrollWidth>s.clientWidth){f-=2;b.style.fontSize=f+"px"}})}
  else{o.className="wait";o.innerHTML="三選一"}
- $("#tip").textContent=rev?"":["","先按「播放片段」，看看畫面裡的人在做什麼","是吃的？用的？還是喝的？","比手指投票，再公布答案"][step];
+ $("#tip").textContent=rev?"":["","先按「播放片段」，看畫面、聽歌聲，名字會消音","是吃的？用的？還是喝的？","比手指投票，再公布答案"][step];
  $("#bPrev").style.visibility=step>1?"visible":"hidden";
  $("#bNext").textContent=rev?(pos(cur)===S.length-1?"回目錄 ▶":"下一題 ▶"):["","看提示 ▶","給三個選項 ▶","公布答案 ▶"][step];
  $("#bRe").style.display=$("#bBig").style.display=rev?"":"none";
@@ -243,7 +244,7 @@ let ytReady=null,yp=null,ypOK=0,pend=null,tm=0,wd=0,mode="";
 function api(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
 setTimeout(()=>api().catch(()=>{}),300);
 function kill(){clearInterval(tm);clearTimeout(wd);pend=null;if(yp){try{yp.destroy()}catch(e){}}yp=null;ypOK=0;mode="";$("#vid").innerHTML="";$("#msg").style.display="none"}
-function stopV(){clearInterval(tm);try{yp&&yp.pauseVideo()}catch(e){}}
+function stopV(){clearInterval(tm);qm=-1;$("#qb")&&$("#qb").classList.remove("on");try{yp&&yp.pauseVideo()}catch(e){}}
 function note(t){$("#msg").style.display="block";$("#msg").textContent=t}
 function cover(t){const c=$("#cover");if(!t){c.style.display="none";return}c.style.display="flex";$("#cvB").textContent=t[0];$("#cvS").textContent=t[1]}
 function prep(){const a=S[cur];buildMasks();api().then(()=>{if(yp||S[cur]!==a)return;$("#vid").innerHTML="<div></div>";
@@ -253,13 +254,15 @@ function prep(){const a=S[cur];buildMasks();api().then(()=>{if(yp||S[cur]!==a)re
   onError:()=>note("這支影片放不出來，請按「下一題」")}})}).catch(()=>note("連不上 YouTube，請檢查網路"))}
 function clip(){const a=S[cur];if(step>=4)return;
  if(mode==="clip"){stopV();mode="";render();return}
- const run=()=>{mode="clip";played=1;try{yp.mute()}catch(e){}yp.seekTo(a.st,true);yp.playVideo();$("#bPlay").textContent="■ 停止";cover(["播放中","（靜音）仔細看"]);
+ const run=()=>{mode="clip";played=1;qm=-1;try{yp.unMute();yp.setVolume(100)}catch(e){}yp.seekTo(a.st,true);yp.playVideo();$("#bPlay").textContent="■ 停止";cover(["播放中","仔細看、仔細聽"]);
   clearInterval(tm);clearTimeout(wd);const k=Date.now();
   wd=setTimeout(()=>{if(!yp||mode!=="clip")return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("沒有開始播放？請再按一次「播放片段」")},4000);
-  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime)return;const t=yp.getCurrentTime();masks(t);
+  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime)return;const t=yp.getCurrentTime();masks(t);quiet(t);
    if(Date.now()-k>1200&&t>=a.en){stopV();mode="";$("#bPlay").textContent="↻ 再看一次";render()}},80)};
  if(yp&&ypOK)run();else{pend=run;prep()}}
-function playFull(){const a=S[cur];masks(-1);
+let qm=-1;
+function quiet(t){const a=S[cur],q=(a.q||[]).some(r=>t>=r[0]&&t<=r[1])?1:0;if(q===qm)return;qm=q;try{q?yp.mute():yp.unMute()}catch(e){}$("#qb").classList.toggle("on",!!q)}
+function playFull(){const a=S[cur];masks(-1);$("#qb").classList.remove("on");
  const run=()=>{mode="full";cover(null);$("#msg").style.display="none";try{yp.unMute();yp.setVolume(100)}catch(e){}yp.seekTo(0,true);yp.playVideo();clearInterval(tm);
   wd=setTimeout(()=>{if(!yp||mode!=="full")return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("▶ 沒有自動播放？請按「從頭再看」")},4000)};
  if(yp&&ypOK)run();else{pend=run;prep()}}
