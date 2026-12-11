@@ -92,7 +92,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .card.wait .tx{justify-content:center;color:rgba(31,42,68,.3);font-size:64px;font-family:"Noto Serif TC",serif}
 #c1{flex:0 0 auto}#c1 .tx{flex:0 0 auto;font-size:32px;margin:6px 0 4px}
 #c1 .row{display:flex;gap:12px;margin-top:8px}
-#bPlay{flex:1;min-width:0;height:84px;font-size:34px;padding:0 14px}#bDraw{flex:0 0 auto;padding:0 14px}
+#bPlay{flex:1;min-width:0;height:84px;font-size:34px;padding:0 14px}.mkb{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}.mkb .btn{height:38px;font-size:22px;padding:0 14px;white-space:nowrap}
+#scr.del{outline-color:#c8362d}#scr.del #tap{cursor:pointer}
 #c2{flex:1}#play.s3 #c1 .tx{display:none}#play.s3 #c2{flex:0 0 176px}
 #opts{flex:1.25;display:flex;flex-direction:column;gap:14px;min-height:0}
 #opts.wait{background:repeating-linear-gradient(-45deg,#e8dfca,#e8dfca 16px,#f2ebdb 16px,#f2ebdb 32px);border:3px dashed var(--ink);border-radius:16px;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(31,42,68,.3);font-family:"Noto Serif TC",serif;letter-spacing:6px}
@@ -140,7 +141,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <div class="how"><div><b>1</b>看片段、聽聲音</div><div><b>2</b>文字提示</div><div><b>3</b>三選一比手指</div><div><b>4</b>整支廣告看完</div></div>
   <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始猜廣告</button><button class="btn sm" id="bReset" style="align-self:center">重新洗牌</button></div>
   <div id="grid"></div>
-  <div class="foot">題目每一輪隨機順序，點任何一台電視可以直接跳到那一題。操作：空白鍵或 → 下一步（第一步先播放片段）、← 上一步、1 2 3 選答案、F 影片放大。看到沒遮好的字，可按「＋ 加遮罩」在畫面上拉一個框蓋住，會記在這台電腦。<br>影片皆為 YouTube 嵌入播放，著作權屬原權利人。<a id="bCred">影片出處</a></div>
+  <div class="foot">題目每一輪隨機順序，點任何一台電視可以直接跳到那一題。操作：空白鍵或 → 下一步（第一步先播放片段）、← 上一步、1 2 3 選答案、F 影片放大。看到沒遮好的字，可按「＋ 加遮罩」在畫面上拉一個框蓋住，會記在這台電腦；蓋錯了按「－ 減遮罩」再點一下那個框就拿掉。<br>影片皆為 YouTube 嵌入播放，著作權屬原權利人。<a id="bCred">影片出處</a></div>
   <div class="strip bars"></div>
  </section>
  <section id="play" class="view">
@@ -153,7 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   </div>
   <div id="side">
    <div class="card" id="c1"><small>第一關 看片段</small><div class="tx" id="c1t">看他們在做什麼？</div>
-    <div class="row"><button class="btn pri" id="bPlay">▶ 播放片段</button><button class="btn sm" id="bDraw" title="在畫面上拉框蓋住沒遮到的字">＋ 加遮罩</button></div></div>
+    <div class="row"><button class="btn pri" id="bPlay">▶ 播放片段</button><div class="mkb"><button class="btn sm" id="bDraw" title="在畫面上拉框蓋住沒遮到的字">＋ 加遮罩</button><button class="btn sm" id="bDel" title="點一下自己加的遮罩把它拿掉">－ 減遮罩</button></div></div></div>
    <div class="card" id="c2"><small>第二關 提示</small><div class="tx"></div></div>
    <div id="opts"></div>
    <div id="ansS"><div id="seal">答案揭曉</div><div id="name"></div><div id="ver"></div><div id="res"></div>
@@ -212,7 +213,7 @@ function render(){const a=S[cur],rev=step===4;$("#play").classList.toggle("rev",
  if(rev){$("#name").textContent=a.name;fitText($("#name"),96,40);$("#ver").textContent=a.era+(a.co?"｜"+a.co:"");
   $("#res").textContent=pick<0?"":pick===a.a?"答對了！就是第 "+(a.a+1)+" 個":"答案是第 "+(a.a+1)+" 個";
   $("#fact .tx").textContent=a.fact;fitText($("#fact .tx"),30,18);$("#talk .tx").textContent=a.talk;fitText($("#talk .tx"),32,18)}
- cover(rev?null:(played?["片段播完了","再看一次，或按下一步"]:["懷舊廣告時間","按「播放片段」開始"]));masks(-1)}
+ if(rev||mode!=="clip"){cover(rev?null:(played?["片段播完了","再看一次，或按下一步"]:["懷舊廣告時間","按「播放片段」開始"]));masks(-1)}}
 function go(d){if(!$("#play").classList.contains("on"))return;drawOff();
  if(d>0){if(step<3){step++;render()}else if(step===3){step=4;done.add(cur);save();render();playFull()}else next()}
  else{if(step===4){stopV();stage.classList.remove("big");step=3;render()}else if(step>1){step--;render()}}}
@@ -231,11 +232,14 @@ function saveMine(){localStorage.setItem(K+"mine",JSON.stringify(mine))}
 function masks(t){$$("#pic .mk").forEach(d=>{const on=t>=0&&t>=+d.dataset.t0&&t<=+d.dataset.t1;d.classList.toggle("on",on||t===-2)})}
 // 加遮罩
 let drawing=0,dr=null;
-function drawOn(){drawing=1;$("#scr").classList.add("draw");$("#bDraw").textContent="✓ 畫好了";masks(-2)}
-function drawOff(){if(!drawing)return;drawing=0;$("#scr").classList.remove("draw");$("#bDraw").textContent="＋ 加遮罩";masks(-1)}
-$("#bDraw").onclick=()=>{if(step>=4)return;drawing?drawOff():drawOn()};
+function drawOn(){drawOff();drawing=1;$("#scr").classList.add("draw");$("#bDraw").textContent="✓ 畫好了";$("#tip").textContent="在畫面上拉一個框，蓋住看得到的字";masks(-2)}
+function delOn(){drawOff();drawing=2;$("#scr").classList.add("draw","del");$("#bDel").textContent="✓ 減好了";const n=(mine[S[cur].yt]||[]).length;$("#tip").textContent=n?"點一下要拿掉的黃框遮罩（共 "+n+" 個）":"這題還沒有自己加的遮罩";masks(-2)}
+function drawOff(){if(!drawing)return;drawing=0;$("#scr").classList.remove("draw","del");$("#bDraw").textContent="＋ 加遮罩";$("#bDel").textContent="－ 減遮罩";masks(mode==="clip"&&yp?yp.getCurrentTime():-1);render()}
+$("#bDraw").onclick=()=>{if(step>=4)return;drawing===1?drawOff():drawOn()};
+$("#bDel").onclick=()=>{if(step>=4)return;drawing===2?drawOff():delOn()};
 function rel(e){const r=$("#pic").getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]}
-$("#tap").addEventListener("pointerdown",e=>{if(!drawing){if(step<4)clip();return}const[x,y]=rel(e);const d=document.createElement("div");d.className="mk mine on";$("#pic").appendChild(d);dr={x,y,d};$("#tap").setPointerCapture(e.pointerId)});
+$("#tap").addEventListener("pointerdown",e=>{if(!drawing){if(step<4)clip();return}const[x,y]=rel(e);
+ if(drawing===2){const a=S[cur],L=mine[a.yt]||[];for(let k=L.length-1;k>=0;k--){const r=L[k];if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]){L.splice(k,1);saveMine();buildMasks();masks(-2);const n=L.length;$("#tip").textContent=n?"拿掉了！還有 "+n+" 個":"自己加的遮罩都拿掉了";break}}return}const d=document.createElement("div");d.className="mk mine on";$("#pic").appendChild(d);dr={x,y,d};$("#tap").setPointerCapture(e.pointerId)});
 $("#tap").addEventListener("pointermove",e=>{if(!dr)return;const[x,y]=rel(e);const l=Math.min(x,dr.x),t=Math.min(y,dr.y);Object.assign(dr.d.style,{left:l+"%",top:t+"%",width:Math.abs(x-dr.x)+"%",height:Math.abs(y-dr.y)+"%"})});
 $("#tap").addEventListener("pointerup",e=>{if(!dr)return;const[x,y]=rel(e);const r=[Math.min(x,dr.x),Math.min(y,dr.y),Math.abs(x-dr.x),Math.abs(y-dr.y)].map(v=>Math.round(v*10)/10);dr=null;
  if(r[2]>2&&r[3]>2){const a=S[cur];(mine[a.yt]=mine[a.yt]||[]).push(r);saveMine()}buildMasks();masks(-2)});
